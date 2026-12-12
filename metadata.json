@@ -1,0 +1,8 @@
+{
+  "name": "Soltane Hotel",
+  "description": "Soltane Hotel in Hussein Dey, Algiers — offering studios, F2 & F3 apartments, VIP & Royal residences, KORTOBA Restaurant & Bar, private covered parking, and 24/7 hospitality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,615 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Amiri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --color-obsidian: #0F1B1B;
+  --color-onyx: #0A1313;
+  --color-surface: #132222;
+  --color-alabaster: #F7F3E9;
+  --color-stone-warm: #EFE9DA;
+  --color-champagne: #D2B484;
+  --color-champagne-hover: #E0C79C;
+  --color-bronze-gold: #9A7640;
+}
+
+@layer base {
+  html {
+    background-color: #0F1B1B;
+    color: #F7F3E9;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    letter-spacing: -0.004em;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  nav, button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+
+  .uppercase {
+    font-family: var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D2B484;
+    outline-offset: 2px;
+  }
+
+  /* Arabic & RTL Typography Stack (Amiri Display + IBM Plex Sans Arabic UI) */
+  html[dir="rtl"],
+  [dir="rtl"],
+  :lang(ar) {
+    --font-serif: "Amiri", "Cormorant Garamond", Georgia, serif;
+    --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+
+  html[dir="rtl"] body,
+  body:lang(ar) {
+    line-height: 1.75;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-editorial,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] .font-editorial,
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) .font-editorial {
+    font-family: var(--font-serif);
+    line-height: 1.4;
+  }
+
+  /* Strictly reset letter-spacing to 0 on all Arabic elements so letters stay connected */
+  html[dir="rtl"] *:not([data-preserve-tracking]),
+  [dir="rtl"] *:not([data-preserve-tracking]),
+  :lang(ar),
+  :lang(ar) *:not([data-preserve-tracking]) {
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Tactile Apple-inspired micro-press feedback (restrained, never bouncy) */
+button:not(:disabled):not([role="menuitemradio"]):not([data-no-scale]):not([data-motion-scale]),
+.cta-scale {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):not([role="menuitemradio"]):not([data-no-scale]):not([data-motion-scale]):active,
+.cta-scale:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  button:active,
+  .cta-scale:active {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   HOTEL DAR DIAF — SILK-SMOOTH 6-PHASE ARCHITECTURAL LOGO PHASING ENTRANCE
+   Pure GPU-composited transforms, opacity & clip-path (60/120fps, zero blur)
+   ============================================================================ */
+@keyframes dd-intro-halo {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  60% {
+    opacity: 0.92;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dd-intro-ring-expand {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.72);
+  }
+  45% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes dd-intro-seam-glow {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0.22;
+    transform: scaleY(1);
+  }
+}
+
+/* Phase 1: Moorish Keyhole Portal & Open Palace Doors rise from blank */
+@keyframes dd-phase-portal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    clip-path: inset(100% 0 0 0);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0% 0 0 0);
+  }
+}
+
+/* Phase 2: Inner 13-piece Geometric Mosaic Halo blooms around the arch */
+@keyframes dd-phase-inner-mosaic {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Phase 3: Outer 8-piece Octagonal Crown completes the crest */
+@keyframes dd-phase-outer-mosaic {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Phase 4: Arabic Calligraphy (فندق دار الضياف) reveals right-to-left */
+@keyframes dd-phase-arabic {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    clip-path: inset(0 0 0 100%);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Phase 5: DAR DIAF Serif Wordmark unveils symmetrically center-out */
+@keyframes dd-phase-latin {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    clip-path: inset(0 50% 0 50%);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0% 0 0%);
+  }
+}
+
+/* Phase 6: BOUCHAOUI Location Subtitle glides smoothly into place */
+@keyframes dd-phase-location {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Phase 7: Silky brushed-gold specular sheen across the unified complete logo */
+@keyframes dd-intro-shimmer {
+  0% {
+    transform: translate3d(-140%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dd-intro-rule {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dd-intro-subtitle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dd-intro-skip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dd-intro-halo {
+  animation: dd-intro-halo 1900ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.dd-intro-ring {
+  animation: dd-intro-ring-expand 2300ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.dd-intro-seam {
+  animation: dd-intro-seam-glow 1100ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.dd-layer-portal {
+  transform-origin: 50% 42%;
+  animation: dd-phase-portal 1050ms cubic-bezier(0.19, 1, 0.22, 1) 180ms both;
+}
+
+.dd-layer-inner-mosaic {
+  transform-origin: 50% 34%;
+  animation: dd-phase-inner-mosaic 920ms cubic-bezier(0.16, 1, 0.3, 1) 760ms both;
+}
+
+.dd-layer-outer-mosaic {
+  transform-origin: 50% 34%;
+  animation: dd-phase-outer-mosaic 900ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms both;
+}
+
+.dd-layer-arabic {
+  animation: dd-phase-arabic 780ms cubic-bezier(0.22, 1, 0.36, 1) 1540ms both;
+}
+
+.dd-layer-latin {
+  animation: dd-phase-latin 740ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
+}
+
+.dd-layer-location {
+  animation: dd-phase-location 640ms cubic-bezier(0.22, 1, 0.36, 1) 2240ms both;
+}
+
+.dd-intro-shimmer-sweep {
+  animation: dd-intro-shimmer 1250ms cubic-bezier(0.37, 0, 0.63, 1) 2480ms both;
+}
+
+.dd-intro-rule {
+  animation: dd-intro-rule 720ms cubic-bezier(0.22, 1, 0.36, 1) 2320ms both;
+}
+
+.dd-intro-subtitle {
+  animation: dd-intro-subtitle 680ms cubic-bezier(0.22, 1, 0.36, 1) 2540ms both;
+}
+
+.dd-intro-skip {
+  animation: dd-intro-skip-in 600ms ease-out 450ms both;
+}
+
+/* Twin Moorish Palace Doors — buttery 60/120fps horizontal parting exit */
+.dd-door-left,
+.dd-door-right {
+  transition: transform 1050ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.dd-door-left-open {
+  transform: translate3d(-101%, 0, 0);
+}
+
+.dd-door-right-open {
+  transform: translate3d(101%, 0, 0);
+}
+
+.dd-intro-stage {
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.dd-intro-stage-exit {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-door-left,
+  .dd-door-right {
+    transition: opacity 280ms ease-out !important;
+  }
+  .dd-door-left-open,
+  .dd-door-right-open {
+    transform: none !important;
+    opacity: 0 !important;
+  }
+  .dd-intro-stage-exit {
+    transform: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Signature Surface Elevation Tokens */
+.kl-card-light {
+  background-color: #F7F3E9;
+  box-shadow:
+    0 1px 2px rgba(15, 27, 27, 0.04),
+    0 20px 44px -26px rgba(15, 27, 27, 0.14);
+}
+
+.kl-card-dark {
+  background-color: #0A1313;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
+}
+
+/* Keep legacy class alias safe for admin panel */
+.kl-card-luxury {
+  background: linear-gradient(180deg, rgba(15,27,27, 0.96) 0%, rgba(7,14,14, 0.98) 100%);
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.95);
+}
+
+/* Subtle refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070E0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(210, 180, 132, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(210, 180, 132, 0.52);
+}
+
+.kl-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kl-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Luxury Leaflet Map & Refined Branded Gold Medallion Pin */
+.kl-leaflet-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: #0A1313 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.kl-leaflet-map .leaflet-container {
+  background: #0A1313 !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Defense-in-depth against Tailwind v4 Preflight img { max-width: 100% } */
+.kl-leaflet-map .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.kl-leaflet-map .leaflet-tile-loaded {
+  opacity: 1 !important;
+}
+
+/* Refined legible emerald-gold dark cartography filter strictly on Dark mode */
+.kl-leaflet-map.kl-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(155deg) brightness(92%) contrast(104%) saturate(42%) sepia(12%);
+}
+
+.kl-leaflet-map .leaflet-control-attribution {
+  background: rgba(15,27,27, 0.84) !important;
+  color: #a1a1aa !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  backdrop-filter: blur(6px);
+}
+
+.kl-leaflet-map .leaflet-control-attribution a {
+  color: #d2b484 !important;
+}
+
+@keyframes kl-map-pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.82);
+    opacity: 0.65;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.55);
+    opacity: 0;
+  }
+}
+
+.kl-map-pin-icon {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.kl-map-pin-shell {
+  position: relative;
+  width: 44px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.kl-map-pulse {
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(210, 180, 132, 0.85);
+  background: radial-gradient(circle, rgba(210, 180, 132, 0.28) 0%, transparent 72%);
+  animation: kl-map-pulse-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.kl-map-medallion {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #0F1B1B;
+  border: 2px solid #d2b484;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kl-map-pin-shell:hover .kl-map-medallion {
+  transform: scale(1.08);
+}
+
+.kl-map-pin-tip {
+  position: relative;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid #d2b484;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+}
+
+.kl-luxury-popup .leaflet-popup-content-wrapper {
+  background: #0A1313 !important;
+  color: #F7F3E9 !important;
+  border: 1px solid rgba(210, 180, 132, 0.38) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.92) !important;
+  padding: 0 !important;
+}
+
+.kl-luxury-popup .leaflet-popup-content {
+  margin: 0 !important;
+  width: min(290px, 80vw) !important;
+}
+
+.kl-luxury-popup .leaflet-popup-tip {
+  background: #0A1313 !important;
+  border: 1px solid rgba(210, 180, 132, 0.38) !important;
+}
+
+.kl-luxury-popup .leaflet-popup-close-button {
+  color: #a1a1aa !important;
+  top: 10px !important;
+  right: 10px !important;
+  font-size: 18px !important;
+}
+
+.kl-luxury-popup .leaflet-popup-close-button:hover {
+  color: #d2b484 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kl-map-pulse {
+    animation: none !important;
+  }
+}
